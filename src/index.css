@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-white: #ffffff;
+  --color-paper: #f5f1ea;
+  --color-ink: #171816;
+  --color-obsidian: #171816;
+  --color-graphite: #30312d;
+  --color-coffee: #493328;
+  --color-espresso: #30221c;
+  /* Accents and neutrals */
+  --color-orange: #c77a45;
+  --color-bronze: #a9825b;
+  --color-bronze-light: #c77a45;
+  --color-stone-warm: #a69c8c;
+  --color-sand: #d5c9b9;
+  /* Warm white for text set on dark surfaces */
+  --color-ivory: #f4efe7;
+  --color-oak: #a8794a;
+  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  /* Keeps the layout steady when the full-screen explorer hides the scrollbar */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #171816;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* Anchors land below the fixed header */
+section[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Lenis hides native overflow only while it is stopped */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---------- Typography ---------- */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.display em {
+  font-style: normal;
+  color: var(--color-orange);
+}
+em {
+  font-style: normal;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* ---------- Surfaces: grain and atmosphere ---------- */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain-image);
+  background-size: 240px 240px;
+  opacity: var(--grain-opacity, 0.07);
+  mix-blend-mode: var(--grain-blend, overlay);
+}
+.grain-light {
+  --grain-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-opacity: 0.16;
+  --grain-blend: multiply;
+}
+.grain-dark {
+  --grain-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-opacity: 0.09;
+  --grain-blend: screen;
+}
+/* Charcoal and espresso with warm light pooled behind the content */
+.atmos-dark {
+  background:
+    radial-gradient(60rem 36rem at 12% 0%, rgba(199, 122, 69, 0.16), transparent 62%),
+    radial-gradient(48rem 30rem at 92% 100%, rgba(73, 51, 40, 0.55), transparent 65%),
+    linear-gradient(180deg, #171816 0%, #1d1a17 55%, #171816 100%);
+}
+.atmos-coffee {
+  background:
+    radial-gradient(52rem 34rem at 85% 8%, rgba(199, 122, 69, 0.22), transparent 62%),
+    radial-gradient(44rem 30rem at 0% 100%, rgba(23, 24, 22, 0.55), transparent 68%),
+    linear-gradient(160deg, #493328 0%, #3a281f 55%, #30221c 100%);
+}
+.surface-porcelain {
+  background:
+    radial-gradient(50rem 30rem at 20% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(46rem 30rem at 100% 100%, rgba(213, 201, 185, 0.55), transparent 70%),
+    linear-gradient(180deg, #efe9df 0%, #e6dfd3 100%);
+}
+
+@layer components {
+/* ---------- Dimensional buttons ---------- */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid transparent;
+  padding: 0 1.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  transform: translateY(-1px);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn:active {
+  transform: translateY(0);
+  transition-duration: 0.08s;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.btn-dark {
+  background: linear-gradient(180deg, #2a2b27 0%, #171816 100%);
+  border-color: #3a3b36;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 #0b0c0a, 0 10px 20px -8px rgba(23, 24, 22, 0.55);
+}
+.btn-dark:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 0 #0b0c0a, 0 16px 26px -10px rgba(23, 24, 22, 0.6);
+}
+.btn-dark:active {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 0 #0b0c0a;
+}
+.btn-orange {
+  background: linear-gradient(180deg, #d58a55 0%, #c77a45 100%);
+  border-color: #a8602f;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #92521f, 0 10px 20px -8px rgba(199, 122, 69, 0.65);
+}
+.btn-orange:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #92521f, 0 16px 26px -10px rgba(199, 122, 69, 0.7);
+}
+.btn-orange:active {
+  box-shadow: inset 0 2px 5px rgba(80, 36, 8, 0.45), 0 0 0 #92521f;
+}
+.btn-light {
+  background: #fff;
+  border-color: #d5c9b9;
+  color: #171816;
+  box-shadow: 0 2px 0 #d5c9b9, 0 10px 20px -10px rgba(23, 24, 22, 0.3);
+}
+.btn-light:hover {
+  border-color: #a9825b;
+  box-shadow: 0 3px 0 #c8b9a3, 0 16px 26px -12px rgba(23, 24, 22, 0.35);
+}
+.btn-light:active {
+  box-shadow: inset 0 2px 4px rgba(23, 24, 22, 0.18), 0 0 0 #d5c9b9;
+}
+.btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+}
+
+/* Reveal-on-scroll: hidden only when scripting and motion are both available */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.story-card {
+  animation: story-in 0.6s ease both;
+}
+
+.scroll-cue {
+  animation: cue 1.8s ease-in-out infinite;
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes cue {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card,
+  .scroll-cue {
+    animation: none;
+  }
+  .btn,
+  .btn:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@layer components {
+/* ---------- Liquid glass: specular rim and soft shadow (refraction is in LiquidGlass.tsx) ---------- */
+.liquid-glass {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 2px 2px 1px -1px rgba(255, 255, 255, 0.65),
+    inset -2px -2px 1px -1px rgba(255, 255, 255, 0.3),
+    inset 0 -14px 24px -16px rgba(255, 255, 255, 0.22),
+    0 22px 44px -22px rgba(0, 0, 0, 0.5);
+}
+.liquid-glass-light {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 2px 2px 1px -1px #fff,
+    inset -2px -2px 1px -1px rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(23, 24, 22, 0.07),
+    0 22px 44px -24px rgba(23, 24, 22, 0.45);
+}
+}
